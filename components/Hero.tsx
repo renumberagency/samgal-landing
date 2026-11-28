@@ -33,7 +33,7 @@ export default function Hero({ source = "hero" }: { source?: string }) {
           transition={{ duration: 0.7, delay: 0.25 }}
           className="text-lg sm:text-xl text-ink-700 max-w-2xl mx-auto text-balance mb-10"
         >
-          תכנון אישי. ייצור ישראלי. אולם תצוגה פיזי בחיפה.
+          תכנון אישי. ייצור ישראלי. אולם תצוגה פיזי בחיפה, קרוב לקריות ולכל הצפון.
           השאירו פרטים — נחזור אליכם תוך 24 שעות לייעוץ ללא עלות.
         </motion.p>
 

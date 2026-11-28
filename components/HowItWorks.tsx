@@ -27,7 +27,7 @@ const STEPS = [
 
 export default function HowItWorks() {
   return (
-    <section className="relative py-24 sm:py-32 px-4 bg-canvas-soft">
+    <section id="process" className="relative py-24 sm:py-32 px-4 bg-canvas-soft scroll-mt-20">
       <div className="max-w-4xl mx-auto">
         <motion.h2
           initial={{ opacity: 0, y: 20 }}

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 
 const STYLES = [
@@ -7,25 +8,28 @@ const STYLES = [
     name: "אורבני",
     tag: "Urban",
     desc: "קווים חדים, חומרים גולמיים, אופי עירוני שלא מתפשר.",
-    gradient: "from-zinc-200 via-zinc-100 to-stone-200",
+    image: "/kitchens/urban.jpg",
+    alt: "מטבח אורבני של סמגל בחזית שחורה עם נישת עץ מוארת",
   },
   {
     name: "מודרני",
     tag: "Modern",
     desc: "פשטות יוקרתית, פרופורציות מדויקות, אסתטיקה בלי גיל.",
-    gradient: "from-stone-200 via-stone-100 to-neutral-200",
+    image: "/kitchens/modern.jpg",
+    alt: "מטבח מודרני של סמגל בגוון בהיר עם אי שיש ומנורות זהב",
   },
   {
     name: "קלאסי",
     tag: "Classic",
     desc: "חמימות של עץ, פרזול עדין, מטבח שמספר סיפור.",
-    gradient: "from-amber-100 via-stone-100 to-orange-50",
+    image: "/kitchens/classic.jpg",
+    alt: "מטבח של סמגל עם אי בעץ אגוז חם ומנורות תלויות",
   },
 ];
 
 export default function StylesGallery() {
   return (
-    <section className="relative py-24 sm:py-32 px-4">
+    <section id="styles" className="relative py-24 sm:py-32 px-4 scroll-mt-20">
       <div className="max-w-6xl mx-auto">
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
@@ -67,24 +71,26 @@ export default function StylesGallery() {
               className="group relative overflow-hidden rounded-2xl border border-ink-200
                 hover:border-samgal/40 hover:shadow-card-hover shadow-card transition-all cursor-pointer"
             >
-              <div
-                className={`absolute inset-0 bg-gradient-to-br ${s.gradient}`}
-                aria-hidden
+              <Image
+                src={s.image}
+                alt={s.alt}
+                fill
+                sizes="(min-width: 768px) 33vw, 100vw"
+                className="object-cover transition-transform duration-700 group-hover:scale-105"
               />
               <div
-                className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500
-                  bg-gradient-to-t from-samgal/15 to-transparent"
+                className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent"
                 aria-hidden
               />
 
-              <div className="relative h-72 sm:h-80 p-7 flex flex-col justify-end">
-                <span className="font-mono text-xs uppercase tracking-[0.2em] text-samgal mb-2">
+              <div className="relative h-80 sm:h-96 p-7 flex flex-col justify-end">
+                <span className="font-mono text-xs uppercase tracking-[0.2em] text-white/80 mb-2">
                   {s.tag}
                 </span>
-                <h3 className="text-3xl sm:text-4xl font-black text-ink-950 mb-2">
+                <h3 className="text-3xl sm:text-4xl font-black text-white mb-2">
                   {s.name}
                 </h3>
-                <p className="text-ink-700 leading-relaxed max-w-xs">{s.desc}</p>
+                <p className="text-white/90 leading-relaxed max-w-xs">{s.desc}</p>
               </div>
             </motion.div>
           ))}
