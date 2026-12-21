@@ -3,8 +3,10 @@
 import { motion } from "framer-motion";
 import LeadForm from "./LeadForm";
 import { track } from "./Tracker";
+import { useSaleActive } from "./SaleDays";
 
-export default function FinalCTA({ source = "final" }: { source?: string }) {
+export default function FinalCTA({ source = "final", sale = false }: { source?: string; sale?: boolean }) {
+  const saleOn = useSaleActive() && sale;
   return (
     <section
       id="final-cta"
@@ -43,7 +45,7 @@ export default function FinalCTA({ source = "final" }: { source?: string }) {
         >
           <LeadForm
             source={source}
-            ctaLabel="דברו איתי"
+            ctaLabel={saleOn ? "קבעו פגישה באולם התצוגה" : "דברו איתי"}
             microcopy="ייעוץ ללא עלות · נחזור אליכם תוך 24 שעות"
           />
         </motion.div>

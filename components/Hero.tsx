@@ -2,8 +2,10 @@
 
 import { motion } from "framer-motion";
 import LeadForm from "./LeadForm";
+import { SaleCountdown, SaleDates, useSaleActive } from "./SaleDays";
 
-export default function Hero({ source = "hero" }: { source?: string }) {
+export default function Hero({ source = "hero", sale = false }: { source?: string; sale?: boolean }) {
+  const saleOn = useSaleActive() && sale;
   return (
     <section className="relative min-h-[calc(100vh-120px)] flex items-center justify-center overflow-hidden pt-3 pb-16 px-4">
       <div className="relative z-10 max-w-4xl w-full text-center">
@@ -24,7 +26,15 @@ export default function Hero({ source = "hero" }: { source?: string }) {
           transition={{ duration: 0.7, delay: 0.1 }}
           className="text-5xl sm:text-7xl md:text-8xl font-black leading-[0.95] tracking-tight text-balance mb-6 text-ink-950"
         >
-          המטבח <span className="text-samgal">הבא</span> שלכם.
+          {saleOn ? (
+            <>
+              ימי מכירות <span className="text-samgal">סוף שנה</span>
+            </>
+          ) : (
+            <>
+              המטבח <span className="text-samgal">הבא</span> שלכם.
+            </>
+          )}
         </motion.h1>
 
         <motion.p
@@ -33,9 +43,20 @@ export default function Hero({ source = "hero" }: { source?: string }) {
           transition={{ duration: 0.7, delay: 0.25 }}
           className="text-lg sm:text-xl text-ink-700 max-w-2xl mx-auto text-balance mb-10"
         >
-          תכנון אישי. ייצור ישראלי. אולם תצוגה פיזי בחיפה, קרוב לקריות ולכל הצפון.
-          השאירו פרטים — נחזור אליכם תוך 24 שעות לייעוץ ללא עלות.
+          {saleOn ? (
+            <>
+              <SaleDates /> באולם התצוגה של סמגל בחיפה. המבצעים נחשפים באולם.
+              השאירו פרטים ונתאם לכם פגישה.
+            </>
+          ) : (
+            <>
+              תכנון אישי. ייצור ישראלי. אולם תצוגה פיזי בחיפה, קרוב לקריות ולכל הצפון.
+              השאירו פרטים — נחזור אליכם תוך 24 שעות לייעוץ ללא עלות.
+            </>
+          )}
         </motion.p>
+
+        {saleOn && <SaleCountdown />}
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -44,7 +65,7 @@ export default function Hero({ source = "hero" }: { source?: string }) {
         >
           <LeadForm
             source={source}
-            ctaLabel="דברו איתי"
+            ctaLabel={saleOn ? "קבעו פגישה באולם התצוגה" : "דברו איתי"}
             microcopy="ייעוץ ללא עלות · ללא התחייבות"
           />
         </motion.div>
