@@ -22,7 +22,7 @@ export default function FinalCTA({ source = "final", sale = false }: { source?: 
         >
           מוכנים להתחיל?
           <br />
-          <span className="text-samgal">השיחה הראשונה — עלינו.</span>
+          <span className="text-samgal">השיחה הראשונה - עלינו.</span>
         </motion.h2>
 
         <motion.p
