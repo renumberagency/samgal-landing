@@ -1,20 +1,25 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { usePathname } from "next/navigation";
 import { track } from "./Tracker";
+import { useSaleActive } from "./SaleDays";
 
 const WHATSAPP_NUMBER = "972522246045";
 const WHATSAPP_MESSAGE = "היי הגעת דרך האתר, אשמח לשמוע פרטים נוספים";
-const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-  WHATSAPP_MESSAGE
-)}`;
+const SALE_MESSAGE =
+  "ימי מכירות סוף שנה 27-31.12\nהיי, הגעתי דרך האתר ואשמח לקבוע פגישה באולם התצוגה";
+const waUrl = (text: string) =>
+  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 const PHONE_URL = "tel:*6158";
 
 export default function ContactButtons() {
+  const saleActive = useSaleActive();
+  const sale = usePathname() === "/" && saleActive;
   return (
     <div className="fixed bottom-4 right-4 z-50 flex flex-col gap-3">
       <motion.a
-        href={WHATSAPP_URL}
+        href={waUrl(sale ? SALE_MESSAGE : WHATSAPP_MESSAGE)}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="צור קשר בוואטסאפ"

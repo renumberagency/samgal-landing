@@ -105,7 +105,7 @@ export default function LeadForm({ source, ctaLabel, microcopy }: Props) {
               pattern="0\d{8,9}"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
-              placeholder="טלפון *"
+              placeholder={"טלפון *\u200F"}
               autoComplete="tel"
               inputMode="numeric"
               aria-label="מספר טלפון (חובה)"
